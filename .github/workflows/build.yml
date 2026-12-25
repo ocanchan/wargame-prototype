@@ -1,0 +1,30 @@
+name: Build Android APK
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build Android APK
+        uses: mlm-games/godot-build-action@v1
+        with:
+          EXPORT_PRESET_NAME: Android
+          PROJECT_DIR: .
+          EXPORT_DIR: builds
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: builds/*.apk
+          if-no-files-found: error
